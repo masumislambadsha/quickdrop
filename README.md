@@ -1,8 +1,26 @@
-# QuickDrop Frontend — Courier & Logistics Platform
+# QuickDrop — Courier & Logistics Platform
 
-Next.js (App Router) frontend for the **B7A7 Courier & Logistics** assignment. Consumes the QuickDrop
-backend API (Express + Prisma + Stripe) and serves three role-based workspaces: **Customer**, **Courier**,
-and **Admin**.
+Book a parcel, pay online and follow it from pickup to doorstep. QuickDrop gives customers, couriers and operations staff their own workspaces on top of one shipment pipeline.
+
+**Live:** [quickdrop-frontend-dun.vercel.app](https://quickdrop-frontend-dun.vercel.app) · **Backend:** [quickdrop-backend](https://github.com/masumislambadsha/quickdrop-backend) · **API docs:** [Postman](https://documenter.getpostman.com/view/55365742/2sBYAvvqVg) · **Demo video:** [watch](https://drive.google.com/file/d/1GrM2DSxG6AnjdOTTcu2upC6_znClRDaO/view?usp=sharing)
+
+| Home | Public parcel tracking |
+| --- | --- |
+| ![QuickDrop home page](docs/screenshots/home.jpg) | ![Track a parcel without logging in](docs/screenshots/track.jpg) |
+
+## The problem
+
+Small courier businesses often run on phone calls and spreadsheets: customers can't see where a parcel is, courier jobs are handed out by message, and payments are matched up by hand. QuickDrop puts booking, payment, courier assignment and tracking in one system, with a public tracking page that works with just a tracking number.
+
+## Features
+
+- **Public tracking** with every milestone, no account needed
+- **3-step booking wizard** with Stripe Checkout (test mode)
+- **Courier workspace:** delivery queue, status updates and a delivery confirmation code
+- **Admin workspace:** analytics, shipments, deliveries, users (roles and blocking), payments and audit reports
+- **One-click demo login** for each role
+
+This repo is the Next.js frontend. The API (Express + Prisma + PostgreSQL + Stripe) lives in [quickdrop-backend](https://github.com/masumislambadsha/quickdrop-backend).
 
 ## Stack
 
@@ -67,23 +85,7 @@ npm run format  # biome format --write
    `success_url`/`cancel_url` derive from it).
 5. Verify live: one-click demo logins for all 3 roles + one Stripe test-card payment end to end.
 
-## Submission (B7A7 template)
-
-```
-Project Name            : QuickDrop — Courier & Logistics Platform
-Backend Repo            : https://github.com/masumislambadsha/quickdrop-backend
-Frontend Repo           : https://github.com/masumislambadsha/quickdrop
-Live Backend URL        : https://courier-and-logistics.vercel.app
-Live Frontend URL       : https://quickdrop-frontend-dun.vercel.app
-API Documentation       : https://documenter.getpostman.com/view/55365742/2sBYAvvqVg
-Demo Video              : https://drive.google.com/file/d/1GrM2DSxG6AnjdOTTcu2upC6_znClRDaO/view?usp=sharing
-Demo Admin Email        : admin@quickdrop.com
-Demo Admin Password     : Admin@1234
-Demo Customer           : customer@quickdrop.com / Customer@1234
-Demo Courier            : courier@quickdrop.com / Courier@1234
-```
-
-See `docs/FRONTEND_VIDEO_WALKTHROUGH.md` for the exact 6-point video script.
+## Security note
 
 > Never put `STRIPE_SECRET_KEY` or any secret in frontend env files. Stripe is driven
 > server-side by the backend; the frontend only follows `stripeSessionUrl` redirects.
